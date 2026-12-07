@@ -1,8 +1,7 @@
 using ClutterSweep.Core;
 using ClutterSweep.Core.Factories;
 using ClutterSweep.Core.Models;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 using Xunit;
 
 namespace ClutterSweep.Tests;
@@ -60,15 +59,19 @@ public class SimilarPicsTests
     private static async Task MakePic(string path, byte baseShade, int size = 64)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        using var image = new Image<L8>(size, size);
+        using var bitmap = new SKBitmap(size, size);
         for (var y = 0; y < size; y++)
         {
             for (var x = 0; x < size; x++)
             {
-                image[x, y] = new L8((byte)(baseShade + (x > y ? 30 : 0)));
+                var shade = (byte)(baseShade + (x > y ? 30 : 0));
+                bitmap.SetPixel(x, y, new SKColor(shade, shade, shade));
             }
         }
-        await image.SaveAsPngAsync(path);
+        await using var stream = File.Create(path);
+        using var image = SKImage.FromBitmap(bitmap);
+        using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+        data.SaveTo(stream);
     }
 
     [Fact]
@@ -95,16 +98,20 @@ public class SimilarPicsTests
         await MakePic(Path.Combine(tree.Root, "a.png"), 20);
         // a genuinely different pattern
         var other = Path.Combine(tree.Root, "b.png");
-        using (var image = new Image<L8>(64, 64))
+        using (var bitmap = new SKBitmap(64, 64))
         {
             for (var y = 0; y < 64; y++)
             {
                 for (var x = 0; x < 64; x++)
                 {
-                    image[x, y] = new L8((byte)((x * y) % 256));
+                    var shade = (byte)((x * y) % 256);
+                    bitmap.SetPixel(x, y, new SKColor(shade, shade, shade));
                 }
             }
-            await image.SaveAsPngAsync(other);
+            await using var stream = File.Create(other);
+            using var image = SKImage.FromBitmap(bitmap);
+            using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+            data.SaveTo(stream);
         }
 
         var options = new ScanOptions { ScanRoots = new[] { tree.Root } };

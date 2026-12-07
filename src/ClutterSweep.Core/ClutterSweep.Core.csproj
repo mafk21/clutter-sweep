@@ -14,8 +14,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Six Labors Split License: free for open-source projects like this one. Used for perceptual image hashing. -->
-    <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
+    <!-- SkiaSharp (MIT): image decode + resize for perceptual hashing. ImageSharp was dropped: every clean version enforces a paid-license check at build time. -->
+    <PackageReference Include="SkiaSharp" Version="3.119.1" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.1" />
   </ItemGroup>
 
 </Project>

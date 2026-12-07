@@ -1,7 +1,5 @@
 using ClutterSweep.Core.Models;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 
 namespace ClutterSweep.Core.Factories;
 
@@ -118,21 +116,32 @@ public sealed class SimilarPicsFactory : IClutterFactory
         }
     }
 
-    /// <summary>dHash: shrink to 9x8 grayscale, each bit says "this pixel is brighter than its right neighbor".</summary>
+    /// <summary>dHash: shrink to 9x8, each bit says "this pixel is brighter than its right neighbor".</summary>
     internal static async Task<(ulong Hash, long Pixels)?> TryHash(string file, CancellationToken ct)
     {
         try
         {
-            using var image = await Image.LoadAsync<L8>(file, ct).ConfigureAwait(false);
-            var pixels = (long)image.Width * image.Height;
-            image.Mutate(x => x.Resize(9, 8, KnownResamplers.Box));
+            using var bitmap = await Task.Run(() => SKBitmap.Decode(file), ct).ConfigureAwait(false);
+            if (bitmap is null)
+            {
+                return null;
+            }
+            var pixels = (long)bitmap.Width * bitmap.Height;
+            using var small = bitmap.Resize(new SKImageInfo(9, 8, SKColorType.Rgba8888), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
+            if (small is null)
+            {
+                return null;
+            }
+
+            static int Luminance(SKColor c) => (c.Red * 299 + c.Green * 587 + c.Blue * 114) / 1000;
+
             ulong hash = 0;
             for (var y = 0; y < 8; y++)
             {
                 for (var x = 0; x < 8; x++)
                 {
                     hash <<= 1;
-                    if (image[x, y].PackedValue > image[x + 1, y].PackedValue)
+                    if (Luminance(small.GetPixel(x, y)) > Luminance(small.GetPixel(x + 1, y)))
                     {
                         hash |= 1;
                     }
