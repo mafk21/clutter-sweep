@@ -6,6 +6,8 @@ namespace TrashPanda.Core.Localization;
 /// </summary>
 public static class Localizer
 {
+    public static bool IsRtl => CurrentLanguage == "ar";
+
     public static string CurrentLanguage { get; private set; } = "en";
 
     public static event Action? LanguageChanged;
@@ -34,6 +36,36 @@ public static class Localizer
         ["confirm.question"] = "Clean these items?",
         ["staging.option"] = "Move to staging folder (default)",
         ["permanent.option"] = "Delete permanently",
+        ["tagline"] = "Clean up files, safely.",
+        ["all.sources"] = "(all sources)",
+        ["any.safety"] = "(any safety)",
+        ["scanning"] = "Scanning...",
+        ["col.score"] = "Score",
+        ["col.safety"] = "Safety",
+        ["col.size"] = "Size",
+        ["col.source"] = "Source",
+        ["col.path"] = "Path",
+        ["col.why"] = "Why this score",
+        ["confirm.heading"] = "Clean these items?",
+        ["confirm.caution"] = "Some items are marked Caution or Risky. Look at them before confirming:",
+        ["confirm.what"] = "What should happen to them?",
+        ["staging.desc"] = "Nothing is truly gone. You can undo any item from the Staging folder until you empty it.",
+        ["permanent.desc"] = "Cannot be undone.",
+        ["confirm.button"] = "Confirm clean",
+        ["cancel"] = "Cancel",
+        ["close"] = "Close",
+        ["cleaning"] = "Cleaning...",
+        ["staging.title"] = "Staging folder",
+        ["staging.help"] = "Everything you cleaned with 'Move to staging' sits here. Restore puts an item back exactly where it came from. Discard deletes it for good.",
+        ["restore"] = "Restore selected",
+        ["discard"] = "Discard selected permanently",
+        ["refresh"] = "Refresh",
+        ["discard.confirm"] = "This cannot be undone. Discard permanently?",
+        ["yes.discard"] = "Discard",
+        ["col.staged"] = "Staged",
+        ["col.original"] = "Original location",
+        ["col.copy"] = "Staged copy",
+        ["treemap.help"] = "Where the reclaimable space sits. Bigger block, bigger item. Color is the safety score: teal Very Safe, blue Safe, amber Caution, red Risky.",
     };
 
     private static readonly Dictionary<string, string> Ar = new()
@@ -51,6 +83,36 @@ public static class Localizer
         ["confirm.question"] = "تنظيف هذه العناصر؟",
         ["staging.option"] = "نقل إلى مجلد التجهيز (الافتراضي)",
         ["permanent.option"] = "حذف نهائي",
+        ["tagline"] = "نظّف ملفاتك بأمان.",
+        ["all.sources"] = "(كل المصادر)",
+        ["any.safety"] = "(أي مستوى أمان)",
+        ["scanning"] = "جارٍ الفحص...",
+        ["col.score"] = "الدرجة",
+        ["col.safety"] = "الأمان",
+        ["col.size"] = "الحجم",
+        ["col.source"] = "المصدر",
+        ["col.path"] = "المسار",
+        ["col.why"] = "سبب الدرجة",
+        ["confirm.heading"] = "تنظيف هذه العناصر؟",
+        ["confirm.caution"] = "بعض العناصر مصنفة حذر أو خطر. راجعها قبل التأكيد:",
+        ["confirm.what"] = "ماذا يحدث لها؟",
+        ["staging.desc"] = "لا شيء يضيع فعلاً. يمكنك التراجع عن أي عنصر من مجلد التجهيز حتى تفرّغه.",
+        ["permanent.desc"] = "لا يمكن التراجع.",
+        ["confirm.button"] = "تأكيد التنظيف",
+        ["cancel"] = "إلغاء",
+        ["close"] = "إغلاق",
+        ["cleaning"] = "جارٍ التنظيف...",
+        ["staging.title"] = "مجلد التجهيز",
+        ["staging.help"] = "كل ما نظّفته بخيار النقل إلى مجلد التجهيز موجود هنا. الاستعادة تعيد العنصر إلى مكانه الأصلي تماماً. الحذف يزيله نهائياً.",
+        ["restore"] = "استعادة المحدد",
+        ["discard"] = "حذف المحدد نهائياً",
+        ["refresh"] = "تحديث",
+        ["discard.confirm"] = "لا يمكن التراجع. حذف نهائي؟",
+        ["yes.discard"] = "حذف",
+        ["col.staged"] = "وقت النقل",
+        ["col.original"] = "المكان الأصلي",
+        ["col.copy"] = "النسخة المجهزة",
+        ["treemap.help"] = "أين توجد المساحة القابلة للاسترداد. كلما كبر المربع كبر العنصر. اللون هو درجة الأمان: أخضر مزرق آمن جداً، أزرق آمن، كهرماني حذر، أحمر خطر.",
     };
 
     public static string T(string key)

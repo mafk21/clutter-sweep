@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TrashPanda.App.ProgressWindow"
+        Title="Cleaning" Width="580" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="10">
+    <TextBlock x:Name="HeadingText" Classes="title" Text="Cleaning..." />
+    <ProgressBar x:Name="Bar" Height="10" Foreground="#0F6B6B" Minimum="0" />
+    <TextBlock x:Name="CurrentText" Classes="label" TextWrapping="Wrap" />
+    <TextBlock x:Name="ResultsText" TextWrapping="Wrap" IsVisible="False" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+      <Button x:Name="CancelButton" Margin="0" />
+      <Button x:Name="CloseButton" Classes="primary" Margin="0" IsVisible="False" />
+    </StackPanel>
+  </StackPanel>
+</Window>

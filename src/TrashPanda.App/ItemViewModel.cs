@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Avalonia.Media;
 using TrashPanda.Core.Models;
 
 namespace TrashPanda.App;
@@ -25,6 +26,7 @@ public sealed class ItemViewModel : INotifyPropertyChanged
 
     public int Score => Item.Score;
     public string Band => Item.Band.ToString();
+    public IBrush BandBrush => Ui.BandBrush(Item.Band.ToString());
     public string Source => Item.SourceId;
     public string Category => Item.Category.ToString();
     public long SizeBytes => Item.SizeBytes;

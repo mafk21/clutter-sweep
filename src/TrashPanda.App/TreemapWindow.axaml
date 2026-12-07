@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TrashPanda.App.TreemapWindow"
+        Title="Treemap" Width="960" Height="640" WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*" Margin="22">
+    <TextBlock x:Name="HelpText" Classes="label" TextWrapping="Wrap" Margin="0,0,0,12" />
+    <Border Grid.Row="1" Classes="tile">
+      <Canvas x:Name="Map" />
+    </Border>
+  </Grid>
+</Window>
