@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3851E403-C2AB-4658-AD37-84BE74E0EC8E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrashPanda.Core", "src\TrashPanda.Core\TrashPanda.Core.csproj", "{942EB6C1-3521-43B9-BA74-E397A829BA73}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrashPanda.Console", "src\TrashPanda.Console\TrashPanda.Console.csproj", "{58AA8E85-28F0-49E3-AC99-36AAA343007F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{EC2EB151-BCE2-4785-8F4E-D98890108036}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrashPanda.Tests", "tests\TrashPanda.Tests\TrashPanda.Tests.csproj", "{8A3A011A-5935-46A4-B618-41369332DF25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrashPanda.App", "src\TrashPanda.App\TrashPanda.App.csproj", "{CF63F97C-ACD6-48B7-B4C8-4BE1299DB492}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{942EB6C1-3521-43B9-BA74-E397A829BA73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{942EB6C1-3521-43B9-BA74-E397A829BA73}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{942EB6C1-3521-43B9-BA74-E397A829BA73}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{942EB6C1-3521-43B9-BA74-E397A829BA73}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58AA8E85-28F0-49E3-AC99-36AAA343007F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58AA8E85-28F0-49E3-AC99-36AAA343007F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58AA8E85-28F0-49E3-AC99-36AAA343007F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58AA8E85-28F0-49E3-AC99-36AAA343007F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A3A011A-5935-46A4-B618-41369332DF25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A3A011A-5935-46A4-B618-41369332DF25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A3A011A-5935-46A4-B618-41369332DF25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A3A011A-5935-46A4-B618-41369332DF25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF63F97C-ACD6-48B7-B4C8-4BE1299DB492}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF63F97C-ACD6-48B7-B4C8-4BE1299DB492}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF63F97C-ACD6-48B7-B4C8-4BE1299DB492}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF63F97C-ACD6-48B7-B4C8-4BE1299DB492}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{942EB6C1-3521-43B9-BA74-E397A829BA73} = {3851E403-C2AB-4658-AD37-84BE74E0EC8E}
+		{58AA8E85-28F0-49E3-AC99-36AAA343007F} = {3851E403-C2AB-4658-AD37-84BE74E0EC8E}
+		{8A3A011A-5935-46A4-B618-41369332DF25} = {EC2EB151-BCE2-4785-8F4E-D98890108036}
+		{CF63F97C-ACD6-48B7-B4C8-4BE1299DB492} = {3851E403-C2AB-4658-AD37-84BE74E0EC8E}
+	EndGlobalSection
+EndGlobal

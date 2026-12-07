@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Lets CI and devs compile the app on any OS; it still only RUNS on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <AssemblyName>TrashPanda</AssemblyName>
+    <RootNamespace>TrashPanda.App</RootNamespace>
+    <Description>TrashPanda desktop app: bulk file cleaning with safe-to-delete scores and staging.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrashPanda.Core\TrashPanda.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,12 +1,10 @@
-# ClutterSweep (codename)
-
-> Working codename. The final name and logo are being picked separately; rename before first release.
+# TrashPanda
 
 **BCU, but for files.** A free, open-source bulk cleaner for files, folders and pics, built in the spirit of [Bulk Crap Uninstaller](https://www.bcuninstaller.com/): one master list, honest scores, select a pile, one button, done safely.
 
 ## The idea
 
-BCU proved the formula for apps: detect from every source, show one master list with confidence ratings, batch the work, clean up after itself. ClutterSweep points the same anatomy at clutter:
+BCU proved the formula for apps: detect from every source, show one master list with confidence ratings, batch the work, clean up after itself. TrashPanda points the same anatomy at clutter:
 
 - **Detection from every source.** Pluggable factories find downloads buildup, desktop clutter, duplicate files, huge files, ancient files, screenshots, similar pics, empty folders, and folders left behind by apps you uninstalled years ago.
 - **Safe-to-delete score.** Every item gets a transparent 0-100 score with plain-language reasons, from Very Safe to Risky. Nothing risky is ever pre-selected.
@@ -35,16 +33,16 @@ Requires .NET 8 SDK.
 ```
 dotnet build
 dotnet test
-dotnet run --project src/ClutterSweep.Console -- scan
+dotnet run --project src/TrashPanda.Console -- scan
 ```
 
-CLI: `cluttersweep scan [--json] [--root PATH]... [--min-score N] [--big-file-mb N] [--old-days N] [--source ID] [--band verysafe|safe|caution|risky]`
+CLI: `trashpanda scan [--json] [--root PATH]... [--min-score N] [--big-file-mb N] [--old-days N] [--source ID] [--band verysafe|safe|caution|risky]`
 
 ## Tech notes
 
 - .NET 8, C# 12. Desktop app is WPF; engine and CLI are cross-platform.
 - Image decode for similar-pic hashing uses [SkiaSharp](https://github.com/mono/SkiaSharp) (MIT).
-- The UI is English + Arabic out of the box; adding a language is one dictionary in `src/ClutterSweep.Core/Localization/Localizer.cs`.
+- The UI is English + Arabic out of the box; adding a language is one dictionary in `src/TrashPanda.Core/Localization/Localizer.cs`.
 
 ## License
 

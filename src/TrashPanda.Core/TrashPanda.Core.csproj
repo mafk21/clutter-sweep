@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>TrashPanda.Core</RootNamespace>
+    <Description>Core clutter detection engine: pluggable source factories, master list, safe-to-delete scoring.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TrashPanda.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SkiaSharp (MIT): image decode + resize for perceptual hashing. ImageSharp was dropped: every clean version enforces a paid-license check at build time. -->
+    <PackageReference Include="SkiaSharp" Version="3.119.1" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.1" />
+  </ItemGroup>
+
+</Project>
