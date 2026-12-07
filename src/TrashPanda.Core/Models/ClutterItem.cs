@@ -12,6 +12,8 @@ public enum ClutterCategory
     SimilarPic,
     ScreenshotPile,
     UninstallLeftover,
+    CacheOrLog,
+    TrashContents,
 }
 
 /// <summary>Safety band derived from the safe-to-delete score. Mirrors BCU's leftover confidence idea.</summary>

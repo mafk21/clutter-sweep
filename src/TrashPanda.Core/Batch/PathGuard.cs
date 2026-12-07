@@ -47,20 +47,40 @@ public static class PathGuard
         }
         else
         {
-            if (IsAtOrUnder(trimmed, "/etc") || IsAtOrUnder(trimmed, "/usr") || IsAtOrUnder(trimmed, "/bin")
-                || IsAtOrUnder(trimmed, "/sbin") || IsAtOrUnder(trimmed, "/var") || IsAtOrUnder(trimmed, "/boot")
-                || IsAtOrUnder(trimmed, "/proc") || IsAtOrUnder(trimmed, "/sys"))
-            {
-                return "System folder";
-            }
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            if (!string.IsNullOrEmpty(home) && trimmed.Equals(home.TrimEnd(Path.DirectorySeparatorChar), StringComparison.Ordinal))
+            var systemTrees = OperatingSystem.IsMacOS()
+                ? new[] { "/System", "/Library", "/Applications", "/usr", "/bin", "/sbin", "/etc", "/private/etc", "/private/var/db", "/cores", "/dev", "/opt" }
+                : new[] { "/etc", "/usr", "/bin", "/sbin", "/lib", "/lib32", "/lib64", "/libx32", "/var", "/boot", "/proc", "/sys", "/dev", "/run", "/opt", "/root", "/srv", "/snap" };
+            foreach (var tree in systemTrees)
             {
-                return "Refusing to touch the profile root itself";
+                if (IsAtOrUnder(trimmed, tree))
+                {
+                    return "System folder";
+                }
             }
-            if (trimmed.Equals("/home", StringComparison.Ordinal) || trimmed.Equals("/Users", StringComparison.Ordinal))
+            // Only these exact folders are off limits on macOS (their children live under /var/folders temp etc.).
+            var exactOnly = OperatingSystem.IsMacOS()
+                ? new[] { "/Users", "/Volumes", "/var", "/private", "/private/var", "/home", "/tmp" }
+                : new[] { "/home", "/tmp" };
+            if (exactOnly.Contains(trimmed, StringComparer.Ordinal))
             {
-                return "Refusing to touch the folder that holds user profiles";
+                return "Refusing to touch a top-level system folder";
+            }
+            if (!string.IsNullOrEmpty(home))
+            {
+                var homeTrim = home.TrimEnd(Path.DirectorySeparatorChar);
+                if (trimmed.Equals(homeTrim, StringComparison.Ordinal))
+                {
+                    return "Refusing to touch the profile root itself";
+                }
+                if (OperatingSystem.IsMacOS() && trimmed.Equals(Path.Combine(homeTrim, "Library"), StringComparison.Ordinal))
+                {
+                    return "Refusing to touch the Library folder itself";
+                }
+                if (IsAtOrUnder(trimmed, Path.Combine(homeTrim, ".ssh")) || IsAtOrUnder(trimmed, Path.Combine(homeTrim, ".gnupg")))
+                {
+                    return "Keys and credentials are never clutter";
+                }
             }
         }
 

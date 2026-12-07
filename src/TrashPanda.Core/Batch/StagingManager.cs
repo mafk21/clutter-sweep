@@ -17,11 +17,22 @@ public sealed class StagingManager
         Root = root;
     }
 
-    public static string DefaultRoot() => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) is { Length: > 0 } local
-            ? local
-            : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-        "TrashPanda", "Staging");
+    public static string DefaultRoot()
+    {
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        if (OperatingSystem.IsMacOS())
+        {
+            return Path.Combine(home, "Library", "Application Support", "TrashPanda", "Staging");
+        }
+        if (OperatingSystem.IsLinux())
+        {
+            var xdg = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+            var data = !string.IsNullOrWhiteSpace(xdg) && Path.IsPathRooted(xdg) ? xdg : Path.Combine(home, ".local", "share");
+            return Path.Combine(data, "TrashPanda", "Staging");
+        }
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        return Path.Combine(string.IsNullOrEmpty(local) ? home : local, "TrashPanda", "Staging");
+    }
 
     public sealed record ManifestEntry(
         Guid BatchId,

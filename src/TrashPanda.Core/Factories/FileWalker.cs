@@ -15,7 +15,7 @@ internal static class FileWalker
 
     public static bool IsSkippableFileName(string path) => SystemFileNames.Contains(Path.GetFileName(path));
 
-    public static IEnumerable<string> EnumerateFilesSafe(string root, bool recursive, CancellationToken ct)
+    public static IEnumerable<string> EnumerateFilesSafe(string root, bool recursive, CancellationToken ct, bool includeShellJunkNames = false)
     {
         if (!Directory.Exists(root))
         {
@@ -41,7 +41,7 @@ internal static class FileWalker
 
             foreach (var file in files)
             {
-                if (IsSkippableFileName(file))
+                if (!includeShellJunkNames && IsSkippableFileName(file))
                 {
                     continue;
                 }
