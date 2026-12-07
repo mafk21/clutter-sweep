@@ -1,0 +1,38 @@
+name: Release builds
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: macos-latest
+            rid: osx-arm64
+          - os: ubuntu-latest
+            rid: linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish app and CLI
+        shell: bash
+        run: |
+          dotnet publish src/TrashPanda.App -c Release -r ${{ matrix.rid }} --self-contained -p:PublishSingleFile=true -o out/app
+          dotnet publish src/TrashPanda.Console -c Release -r ${{ matrix.rid }} --self-contained -p:PublishSingleFile=true -o out/cli
+          mkdir -p dist
+          cp -r out/app/. dist/
+          cp out/cli/trashpanda* dist/ 2>/dev/null || true
+          cp README.md LICENSE dist/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trashpanda-${{ matrix.rid }}
+          path: dist
