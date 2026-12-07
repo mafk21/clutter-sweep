@@ -68,6 +68,9 @@ public static class SafeToDeleteScorer
             case ClutterCategory.ScreenshotPile:
                 Add(+10, "Screenshot or screen recording");
                 break;
+            case ClutterCategory.UninstallLeftover:
+                Add(+20, "Folder left behind by an uninstalled app");
+                break;
         }
 
         var extension = Path.GetExtension(item.Path);
