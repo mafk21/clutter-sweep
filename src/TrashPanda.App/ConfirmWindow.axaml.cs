@@ -28,8 +28,8 @@ public partial class ConfirmWindow : Window
         ConfirmButton.Content = Localizer.T("confirm.button");
         CancelButton.Content = Localizer.T("cancel");
 
-        SummaryText.Text = $"{summary.ItemCount} items, {ItemViewModel.FormatBytes(summary.TotalBytes)}";
-        BandText.Text = string.Join("   ", summary.ByBand.OrderBy(p => p.Key).Select(p => $"{p.Key}: {p.Value}"));
+        SummaryText.Text = Localizer.F("confirm.summary", summary.ItemCount, ItemViewModel.FormatBytes(summary.TotalBytes));
+        BandText.Text = string.Join("   ", summary.ByBand.OrderBy(p => p.Key).Select(p => $"{Localizer.Band(p.Key.ToString())}: {p.Value}"));
 
         if (summary.ContainsCautionOrRisky)
         {

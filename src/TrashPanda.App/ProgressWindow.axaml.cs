@@ -44,7 +44,7 @@ public partial class ProgressWindow : Window
 
         Report = await Task.Run(() => new BatchExecutor().ExecuteAsync(_request!, progress, _cts.Token));
 
-        HeadingText.Text = Report.Cancelled ? "Cancelled" : "Done";
+        HeadingText.Text = Report.Cancelled ? Localizer.T("status.cancelled") : Localizer.T("progress.done");
         CurrentText.Text = string.Empty;
         CancelButton.IsVisible = false;
         CloseButton.IsVisible = true;
@@ -52,12 +52,12 @@ public partial class ProgressWindow : Window
 
         var lines = new List<string>
         {
-            $"{Report.SucceededCount} cleaned, {Report.FailedCount} failed, {ItemViewModel.FormatBytes(Report.FreedBytes)} freed.",
+            Localizer.F("status.result", Report.SucceededCount, Report.FailedCount, ItemViewModel.FormatBytes(Report.FreedBytes)),
             Report.Mode == CleanMode.Staging ? Localizer.T("staging.desc") : Localizer.T("permanent.desc"),
         };
         foreach (var failure in Report.Results.Where(r => !r.Succeeded).Take(6))
         {
-            lines.Add($"Failed: {failure.Item.Path} ({failure.Error})");
+            lines.Add($"{Localizer.T("progress.failed")}: {failure.Item.Path} ({failure.Error})");
         }
         ResultsText.Text = string.Join(Environment.NewLine, lines);
     }
