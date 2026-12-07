@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>ClutterSweep.Core</RootNamespace>
+    <Description>Core clutter detection engine: pluggable source factories, master list, safe-to-delete scoring.</Description>
+  </PropertyGroup>
+
+</Project>
