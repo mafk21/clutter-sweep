@@ -10,6 +10,19 @@ public static class ItemExplainer
     /// <summary>Known-junk rows get their own text. Everything else gets honest generic text for its category.</summary>
     public static Explanation For(ClutterItem item, string lang)
     {
+        var baseText = ForCategory(item, lang);
+        if (item.CloudProvider is not { } provider)
+        {
+            return baseText;
+        }
+        var note = lang == "ar"
+            ? $" هذا المجلد تتم مزامنته مع {provider}: الحذف هنا يحذفه عادة من أجهزتك الأخرى ومن الإنترنت أيضاً."
+            : $" This folder syncs with {provider}: deleting here usually deletes it on your other devices and online too.";
+        return baseText with { IfDeleted = baseText.IfDeleted + note };
+    }
+
+    private static Explanation ForCategory(ClutterItem item, string lang)
+    {
         var known = KnownJunkCatalog.Find(item.KnownJunkId);
         if (known is not null)
         {

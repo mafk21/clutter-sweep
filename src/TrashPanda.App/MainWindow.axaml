@@ -62,7 +62,7 @@
             </DataTemplate>
           </DataGridTemplateColumn>
           <DataGridTextColumn Header="Size" Binding="{Binding Size}" IsReadOnly="True" Width="115" />
-          <DataGridTextColumn Header="Source" Binding="{Binding SourceText}" IsReadOnly="True" Width="120" />
+          <DataGridTextColumn Header="Source" Binding="{Binding SourceText}" IsReadOnly="True" Width="150" />
           <DataGridTemplateColumn Header="Path" Width="*" IsReadOnly="True">
             <DataTemplate>
               <TextBlock Text="{Binding Path}" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0" />

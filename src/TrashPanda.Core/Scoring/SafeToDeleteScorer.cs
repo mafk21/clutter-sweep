@@ -126,6 +126,13 @@ public static class SafeToDeleteScorer
             score = Math.Min(score, CautionThreshold + 15);
         }
 
+        if (item.CloudProvider is { } provider)
+        {
+            // Deleting inside a synced folder usually deletes it on every device. Flag it, cap it at Caution, never pre-select.
+            reasons.Add($"Synced cloud folder ({provider}): deleting here may remove it from your other devices too");
+            score = Math.Min(score, CautionThreshold + 15);
+        }
+
         item.Score = Math.Clamp(score, 0, 100);
         item.Band = item.Score switch
         {

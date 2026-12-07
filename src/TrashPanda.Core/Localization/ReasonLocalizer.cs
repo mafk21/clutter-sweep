@@ -31,7 +31,6 @@ public static class ReasonLocalizer
         ["Project changed in the last 14 days, close it out first"] = "تغيّر المشروع خلال آخر 14 يوماً، أنهِ العمل عليه أولاً",
         ["Picked by you from the disk map, not rated by the scan"] = "اخترته أنت من خريطة القرص ولم يقيّمه الفحص",
         ["No installed app matches this folder; likely left behind by an uninstall"] = "لا يوجد تطبيق مثبّت يطابق هذا المجلد، غالباً بقي بعد حذف تطبيق",
-        ["Synced cloud folder, never pre-selected"] = "مجلد مزامنة سحابية، لا يُحدَّد تلقائياً أبداً",
     };
 
     private static readonly Dictionary<string, string> CategoryAr = new(StringComparer.Ordinal)
@@ -54,6 +53,8 @@ public static class ReasonLocalizer
     private const string RecognisedSuffix = ", rebuilt or re-downloaded by the tool itself";
     private const string AlsoPrefix = "Also flagged as: ";
     private const string NearPrefix = "Looks nearly identical to ";
+    private const string CloudPrefix = "Synced cloud folder (";
+    private const string CloudSuffix = "): deleting here may remove it from your other devices too";
     private const string DupPrefix = "Exact duplicate of ";
 
     public static string Translate(string reason, string lang)
@@ -71,6 +72,11 @@ public static class ReasonLocalizer
             var title = reason[RecognisedPrefix.Length..^RecognisedSuffix.Length];
             var entry = KnownJunkCatalog.All.FirstOrDefault(e => e.TitleEn == title);
             return "معروف: " + (entry?.TitleAr ?? title) + "، تعيد الأداة بناءه أو تنزيله بنفسها";
+        }
+        if (reason.StartsWith(CloudPrefix, StringComparison.Ordinal) && reason.EndsWith(CloudSuffix, StringComparison.Ordinal))
+        {
+            var provider = reason[CloudPrefix.Length..^CloudSuffix.Length];
+            return $"مجلد مزامنة سحابية ({provider}): الحذف هنا قد يحذفه من أجهزتك الأخرى أيضاً";
         }
         if (reason.StartsWith(AlsoPrefix, StringComparison.Ordinal))
         {

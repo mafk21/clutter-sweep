@@ -46,6 +46,9 @@ public sealed record ClutterItem
     /// <summary>Id of the known-junk catalog entry this path matches, or null for unrecognised items.</summary>
     public string? KnownJunkId { get; set; }
 
+    /// <summary>Name of the cloud service that syncs this path (OneDrive, Dropbox...), or null. Set by the scan before scoring.</summary>
+    public string? CloudProvider { get; set; }
+
     /// <summary>For project artifacts: when the owning project folder last changed. A recent date keeps the row out of pre-selection.</summary>
     public DateTimeOffset? ProjectLastActive { get; set; }
 
