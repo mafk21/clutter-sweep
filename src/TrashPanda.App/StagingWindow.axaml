@@ -7,9 +7,17 @@
     <Border Grid.Row="1" Classes="tile">
       <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended">
         <DataGrid.Columns>
-          <DataGridTextColumn Header="Staged" Binding="{Binding When}" Width="150" />
-          <DataGridTextColumn Header="Original location" Binding="{Binding OriginalPath}" Width="*" />
-          <DataGridTextColumn Header="Staged copy" Binding="{Binding StagedPath}" Width="*" />
+          <DataGridTextColumn Header="Staged" Binding="{Binding When}" Width="190" />
+          <DataGridTemplateColumn Header="Original location" Width="*">
+            <DataTemplate>
+              <TextBlock Text="{Binding OriginalPath}" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0" />
+            </DataTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Staged copy" Width="*">
+            <DataTemplate>
+              <TextBlock Text="{Binding StagedPath}" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0" />
+            </DataTemplate>
+          </DataGridTemplateColumn>
         </DataGrid.Columns>
       </DataGrid>
     </Border>

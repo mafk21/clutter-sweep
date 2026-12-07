@@ -34,13 +34,20 @@ public sealed class ItemViewModel : INotifyPropertyChanged
     public string Path => Item.Path;
     public string Reasons => string.Join("; ", Item.Reasons);
 
-    public static string FormatBytes(long bytes) => bytes switch
+    /// <summary>
+    /// Number and unit, wrapped in left-to-right marks so right-to-left layouts (Arabic) keep "48.8 KB"
+    /// in reading order instead of showing "KB 48.8".
+    /// </summary>
+    public static string FormatBytes(long bytes) => Ltr(bytes switch
     {
         >= 1L << 30 => $"{bytes / (double)(1L << 30):F1} GB",
         >= 1L << 20 => $"{bytes / (double)(1L << 20):F1} MB",
         >= 1L << 10 => $"{bytes / (double)(1L << 10):F1} KB",
         _ => $"{bytes} B",
-    };
+    });
+
+    /// <summary>Keeps a mixed number/Latin string in one left-to-right run inside RTL text.</summary>
+    public static string Ltr(string text) => "\u200E" + text + "\u200E";
 
     public event PropertyChangedEventHandler? PropertyChanged;
 }
