@@ -109,6 +109,19 @@ public class FactoryTests
     }
 
     [Fact]
+    public async Task Empty_folders_factory_never_calls_a_repo_empty()
+    {
+        using var tree = new TempTree();
+        var repo = tree.Dir("root/old-project");
+        tree.File("root/old-project/.git/HEAD"); // hidden metadata dir must veto "empty"
+
+        var options = new ScanOptions { ScanRoots = new[] { tree.Dir("root") } };
+        var items = await new EmptyFoldersFactory().ScanAsync(options);
+
+        Assert.DoesNotContain(items, i => i.Path == repo);
+    }
+
+    [Fact]
     public async Task Factories_survive_missing_directories()
     {
         var missing = Path.Combine(Path.GetTempPath(), "cluttersweep-no-such-dir-" + Guid.NewGuid().ToString("N"));

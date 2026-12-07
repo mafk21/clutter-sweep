@@ -75,10 +75,13 @@ public sealed class EmptyFoldersFactory : IClutterFactory
                 }
                 foreach (var sub in Directory.EnumerateDirectories(dir))
                 {
-                    if (!FileWalker.IsHiddenOrSystem(sub))
+                    if (FileWalker.IsHiddenOrSystem(sub))
                     {
-                        pending.Push(sub);
+                        // We refuse to look inside hidden/system subtrees, so we can never
+                        // prove them empty (think .git). Uninspected means not empty.
+                        return false;
                     }
+                    pending.Push(sub);
                 }
             }
             catch (Exception)
