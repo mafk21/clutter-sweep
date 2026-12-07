@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TrashPanda.App.DiskMapWindow"
+        Title="Disk map" Width="1120" Height="720" MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="22">
+    <Border Grid.Row="0" Classes="tile" Padding="14" Margin="0,0,0,12">
+      <WrapPanel>
+        <TextBlock x:Name="FolderLabel" Classes="label" VerticalAlignment="Center" Margin="0,0,8,0" />
+        <ComboBox x:Name="RootPicker" FlowDirection="LeftToRight" Width="300" Margin="0,0,10,0" />
+        <Button x:Name="ScanButton" Classes="primary" />
+        <Button x:Name="UpButton" IsEnabled="False" />
+        <Button x:Name="OpenButton" IsEnabled="False" />
+        <Button x:Name="CleanButton" Classes="danger" IsEnabled="False" />
+      </WrapPanel>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="2,0,2,10">
+      <TextBlock x:Name="CrumbText" FlowDirection="LeftToRight" FontFamily="Cascadia Mono, Menlo, DejaVu Sans Mono, monospace" FontSize="12" TextTrimming="CharacterEllipsis" />
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,420">
+      <Border Classes="tile" Margin="0,0,12,0">
+        <Canvas x:Name="Map" ClipToBounds="True" />
+      </Border>
+      <Border Grid.Column="1" Classes="tile">
+        <DataGrid x:Name="Rows" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended" CanUserSortColumns="False">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="Name" Width="2*" MinWidth="120">
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="10,0" />
+              </DataTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="110" />
+            <DataGridTextColumn Header="Share" Binding="{Binding Share}" Width="80" />
+            <DataGridTemplateColumn Header="" Width="*" MinWidth="90">
+              <DataTemplate>
+                <Border CornerRadius="8" Padding="8,2" Margin="4" HorizontalAlignment="Left" Background="{Binding BandBrush}" IsVisible="{Binding IsRated}">
+                  <TextBlock Text="{Binding BandText}" Foreground="White" FontSize="11" />
+                </Border>
+              </DataTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="3" RowDefinitions="Auto,Auto" Margin="2,12,2,0">
+      <TextBlock x:Name="StatusText" Classes="label" />
+      <TextBlock x:Name="HelpText" Grid.Row="1" Classes="label" TextWrapping="Wrap" Margin="0,6,0,0" />
+    </Grid>
+  </Grid>
+</Window>

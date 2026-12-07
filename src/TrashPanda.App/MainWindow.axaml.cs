@@ -29,6 +29,19 @@ public partial class MainWindow : Window
         SafeCleanButton.Click += SafeCleanButton_Click;
         StagingButton.Click += async (_, _) => await new StagingWindow(_stagingRoot).ShowDialog(this);
         TreemapButton.Click += async (_, _) => await new TreemapWindow(_all.Select(i => i.Item).ToList()).ShowDialog(this);
+        DiskMapButton.Click += async (_, _) =>
+        {
+            var map = new DiskMapWindow(_all.Select(i => i.Item).ToList(), _stagingRoot, null);
+            await map.ShowDialog(this);
+            if (map.CleanedPaths.Count > 0)
+            {
+                _all.RemoveAll(v => map.CleanedPaths.Any(c =>
+                    v.Path.Equals(c, StringComparison.OrdinalIgnoreCase)
+                    || v.Path.StartsWith(c.TrimEnd(System.IO.Path.DirectorySeparatorChar) + System.IO.Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)));
+                RefreshView();
+                UpdateHero();
+            }
+        };
         SourceFilter.SelectionChanged += (_, _) => RefreshView();
         BandFilter.SelectionChanged += (_, _) => RefreshView();
         LanguagePicker.SelectionChanged += LanguageChanged;
@@ -256,6 +269,7 @@ public partial class MainWindow : Window
         CleanButton.Content = Localizer.T("clean");
         StagingButton.Content = Localizer.T("staging");
         TreemapButton.Content = Localizer.T("treemap");
+        DiskMapButton.Content = Localizer.T("diskmap");
         SourceLabel.Text = Localizer.T("source");
         SafetyLabel.Text = Localizer.T("safety");
         UpdateHero();
