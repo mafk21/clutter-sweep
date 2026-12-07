@@ -25,6 +25,7 @@
         <Button x:Name="CleanButton" Content="Clean selected" IsEnabled="False" />
         <Button x:Name="StagingButton" Content="Staging folder" />
         <Button x:Name="TreemapButton" Content="Treemap" IsEnabled="False" />
+        <Button x:Name="DiskMapButton" Content="Disk map" />
         <StackPanel Orientation="Horizontal" Margin="12,0,0,0">
           <TextBlock x:Name="SourceLabel" Classes="label" VerticalAlignment="Center" Margin="0,0,6,0" Text="Source:" />
           <ComboBox x:Name="SourceFilter" Width="190" Margin="0,0,10,0" />
