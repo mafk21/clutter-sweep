@@ -21,6 +21,10 @@
 - **Scores every item 0 to 100.** Each score comes with plain-language reasons. Bands: Very Safe, Safe, Caution, Risky. Only Very Safe and Safe items are ticked for you. Caution and Risky are never pre-selected.
 - **Asks before every batch.** No silent deletes and no "don't ask again". The popup shows what, how much space it frees, and staging or permanent.
 - **Stages by default.** Cleaned items move to a staging folder with an undo log. Restore puts each one back at its exact original path. Permanent delete is a deliberate per-batch choice.
+- **Explains itself.** Every item says what it is and what happens if you delete it. A built-in known-junk list (node_modules, build folders, package caches and more) recognises rebuildable folders.
+- **Shows what you can get back.** A big reclaimable-space headline and a "Clean Safe items" button. It still goes through staging and the popup every time.
+- **Disk map.** Drill into folders, see the biggest ones, and send things to staging from the map.
+- **Protects synced folders.** Anything inside OneDrive, iCloud Drive, Dropbox, Google Drive, Box, pCloud or MEGA is flagged, capped at Caution and never pre-selected, because deleting there can remove it from your other devices.
 - **One treemap, two languages.** See where the space is. The whole UI is English and Arabic, with right-to-left layout.
 - **Free for good.** Apache 2.0.
 
@@ -82,6 +86,8 @@ trashpanda staging list | undo (--all | --path ORIGINAL) | empty --yes  [--stagi
 | `.DS_Store`, `Thumbs.db` | yes | yes | yes |
 | Uninstall leftovers | yes (registry) | no | no |
 | Staging folder | `%LOCALAPPDATA%\TrashPanda\Staging` | `~/Library/Application Support/TrashPanda/Staging` | `$XDG_DATA_HOME/TrashPanda/Staging` |
+
+<p align="center"><img src="assets/screenshots/diskmap.png" alt="Disk map with folder drill-down (sample data)" width="760"></p>
 
 <p align="center"><img src="assets/screenshots/treemap.png" alt="Treemap of reclaimable space, colored by safety band (sample data)" width="560"></p>
 

@@ -32,6 +32,14 @@ CI runs build and tests on Windows, macOS and Linux. A pull request needs all th
 4. Add tests with `TempTree`. Take folders through a constructor parameter so tests do not touch the real machine.
 5. Never follow symlinks and never throw on a locked or missing folder.
 
+## Adding a known-junk entry
+
+Add it to `KnownJunkFactory` with a plain-language "what it is" and "if you delete it" text in English and Arabic. Only list folders the owning tool rebuilds on its own. Never list anything the user created.
+
+## Cloud-synced folders
+
+Items inside a synced cloud folder (see `CloudFolders`) are capped at Caution and never pre-selected. Do not remove or loosen that cap. Detection reads folder names and settings only.
+
 ## Adding a language
 
 Add a dictionary in `src/TrashPanda.Core/Localization/Localizer.cs`. English is the fallback for missing keys.
