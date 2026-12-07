@@ -15,6 +15,8 @@ public partial class MainWindow : Window
     private bool _scanned;
     private string _statusKey = "press.scan";
     private bool _loading;
+    private string _statusKind = string.Empty;
+    private object[] _statusArgs = Array.Empty<object>();
 
     public MainWindow()
     {
@@ -40,17 +42,17 @@ public partial class MainWindow : Window
     {
         _loading = true;
         SourceFilter.Items.Clear();
-        SourceFilter.Items.Add(Localizer.T("all.sources"));
+        SourceFilter.Items.Add(new ComboBoxItem { Content = Localizer.T("all.sources") });
         foreach (var s in sources)
         {
-            SourceFilter.Items.Add(s);
+            SourceFilter.Items.Add(new ComboBoxItem { Content = Localizer.Source(s), Tag = s });
         }
         SourceFilter.SelectedIndex = 0;
         BandFilter.Items.Clear();
-        BandFilter.Items.Add(Localizer.T("any.safety"));
+        BandFilter.Items.Add(new ComboBoxItem { Content = Localizer.T("any.safety") });
         foreach (var band in Enum.GetNames<TrashPanda.Core.Models.SafetyBand>())
         {
-            BandFilter.Items.Add(band);
+            BandFilter.Items.Add(new ComboBoxItem { Content = Localizer.Band(band), Tag = band });
         }
         BandFilter.SelectedIndex = 0;
         _loading = false;
@@ -79,7 +81,9 @@ public partial class MainWindow : Window
             }
             FillFilters(items.Select(i => i.SourceId).Distinct().OrderBy(s => s));
             _scanned = true;
-            StatusText.Text = ItemViewModel.Ltr($"{items.Count} items, {ItemViewModel.FormatBytes(items.Sum(i => i.SizeBytes))}");
+            _statusKind = "items";
+            _statusArgs = new object[] { items.Count, ItemViewModel.FormatBytes(items.Sum(i => i.SizeBytes)) };
+            ShowStatusFormatted();
             _statusKey = string.Empty;
             TreemapButton.IsEnabled = items.Count > 0;
             RefreshView();
@@ -87,7 +91,9 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            StatusText.Text = "Scan failed: " + ex.Message;
+            _statusKind = "scanfailed";
+            _statusArgs = new object[] { ex.Message };
+            ShowStatusFormatted();
             _statusKey = string.Empty;
         }
         finally
@@ -102,8 +108,8 @@ public partial class MainWindow : Window
         {
             return;
         }
-        var source = SourceFilter.SelectedIndex > 0 ? SourceFilter.SelectedItem as string : null;
-        var band = BandFilter.SelectedIndex > 0 ? BandFilter.SelectedItem as string : null;
+        var source = SourceFilter.SelectedIndex > 0 ? (SourceFilter.SelectedItem as ComboBoxItem)?.Tag as string : null;
+        var band = BandFilter.SelectedIndex > 0 ? (BandFilter.SelectedItem as ComboBoxItem)?.Tag as string : null;
         _shown.Clear();
         foreach (var vm in _all.Where(v => (source is null || v.Source == source) && (band is null || v.Band == band)))
         {
@@ -182,9 +188,17 @@ public partial class MainWindow : Window
         _all.RemoveAll(v => done.Contains(v.Path));
         RefreshView();
         UpdateHero();
-        StatusText.Text = progress.Report is { } report
-            ? ItemViewModel.Ltr($"{report.SucceededCount} cleaned, {report.FailedCount} failed, {ItemViewModel.FormatBytes(report.FreedBytes)} freed{(report.Mode == CleanMode.Staging ? " (undo in Staging)" : string.Empty)}")
-            : "Cancelled";
+        if (progress.Report is { } report)
+        {
+            _statusKind = report.Mode == CleanMode.Staging ? "result+undo" : "result";
+            _statusArgs = new object[] { report.SucceededCount, report.FailedCount, ItemViewModel.FormatBytes(report.FreedBytes) };
+        }
+        else
+        {
+            _statusKind = "cancelled";
+            _statusArgs = Array.Empty<object>();
+        }
+        ShowStatusFormatted();
         _statusKey = string.Empty;
     }
 
@@ -203,8 +217,22 @@ public partial class MainWindow : Window
         DetailIf.Text = Localizer.T("detail.if") + ": " + e.IfDeleted;
     }
 
+    private void ShowStatusFormatted()
+    {
+        StatusText.Text = _statusKind switch
+        {
+            "items" => Localizer.F("status.items", _statusArgs),
+            "scanfailed" => Localizer.F("status.scanfailed", _statusArgs),
+            "result" => Localizer.F("status.result", _statusArgs),
+            "result+undo" => Localizer.F("status.result", _statusArgs) + Localizer.T("status.undo"),
+            "cancelled" => Localizer.T("status.cancelled"),
+            _ => StatusText.Text,
+        };
+    }
+
     private void SetStatus(string key)
     {
+        _statusKind = string.Empty;
         _statusKey = key;
         StatusText.Text = Localizer.T(key);
     }
@@ -241,6 +269,11 @@ public partial class MainWindow : Window
         {
             StatusText.Text = Localizer.T(_statusKey);
         }
+        else
+        {
+            ShowStatusFormatted();
+        }
+        RefreshView();
         ShowDetail();
         var src = SourceFilter.SelectedIndex;
         var band = BandFilter.SelectedIndex;

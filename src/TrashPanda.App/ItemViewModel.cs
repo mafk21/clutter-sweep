@@ -26,6 +26,8 @@ public sealed class ItemViewModel : INotifyPropertyChanged
 
     public int Score => Item.Score;
     public string Band => Item.Band.ToString();
+    public string BandText => TrashPanda.Core.Localization.Localizer.Band(Item.Band.ToString());
+    public string SourceText => TrashPanda.Core.Localization.Localizer.Source(Item.SourceId);
     public IBrush BandBrush => Ui.BandBrush(Item.Band.ToString());
     public string Source => Item.SourceId;
     public string Category => Item.Category.ToString();
@@ -33,7 +35,7 @@ public sealed class ItemViewModel : INotifyPropertyChanged
     public string Size => FormatBytes(Item.SizeBytes);
     public string Path => Item.Path;
     public TrashPanda.Core.KnownJunk.Explanation Explain(string lang) => TrashPanda.Core.KnownJunk.ItemExplainer.For(Item, lang);
-    public string Reasons => string.Join("; ", Item.Reasons);
+    public string Reasons => TrashPanda.Core.Localization.ReasonLocalizer.Join(Item.Reasons, TrashPanda.Core.Localization.Localizer.CurrentLanguage);
 
     /// <summary>
     /// Number and unit, wrapped in left-to-right marks so right-to-left layouts (Arabic) keep "48.8 KB"

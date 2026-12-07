@@ -70,6 +70,30 @@ public static class Localizer
         ["hero.empty"] = "Scan to see how much space you can safely reclaim.",
         ["hero.none"] = "Nothing rated Safe was found. Your disk is in decent shape.",
         ["hero.button"] = "Clean Safe items",
+        ["band.VerySafe"] = "Very Safe",
+        ["band.Safe"] = "Safe",
+        ["band.Caution"] = "Caution",
+        ["band.Risky"] = "Risky",
+        ["src.downloads"] = "downloads",
+        ["src.desktop"] = "desktop",
+        ["src.big-files"] = "big files",
+        ["src.old-files"] = "old files",
+        ["src.empty-folders"] = "empty folders",
+        ["src.duplicates"] = "duplicates",
+        ["src.similar-pics"] = "similar pics",
+        ["src.screenshots"] = "screenshots",
+        ["src.leftovers"] = "leftovers",
+        ["src.system-junk"] = "caches and logs",
+        ["src.known-junk"] = "known junk",
+        ["src.disk-map"] = "disk map",
+        ["status.items"] = "{0} items, {1}",
+        ["status.result"] = "{0} cleaned, {1} failed, {2} freed",
+        ["status.undo"] = " (undo in Staging)",
+        ["status.cancelled"] = "Cancelled",
+        ["status.scanfailed"] = "Scan failed: {0}",
+        ["progress.done"] = "Done",
+        ["progress.failed"] = "Failed",
+        ["confirm.summary"] = "{0} items, {1}",
         ["detail.pick"] = "Click a row to see what it is and what happens if you delete it.",
         ["detail.what"] = "What it is",
         ["detail.if"] = "If you delete it",
@@ -125,11 +149,49 @@ public static class Localizer
         ["hero.empty"] = "افحص لترى كم مساحة يمكنك استرجاعها بأمان.",
         ["hero.none"] = "لم يُعثر على شيء مصنف آمن. قرصك بحالة جيدة.",
         ["hero.button"] = "تنظيف العناصر الآمنة",
+        ["band.VerySafe"] = "آمن جداً",
+        ["band.Safe"] = "آمن",
+        ["band.Caution"] = "حذر",
+        ["band.Risky"] = "خطر",
+        ["src.downloads"] = "التنزيلات",
+        ["src.desktop"] = "سطح المكتب",
+        ["src.big-files"] = "ملفات كبيرة",
+        ["src.old-files"] = "ملفات قديمة",
+        ["src.empty-folders"] = "مجلدات فارغة",
+        ["src.duplicates"] = "نسخ مطابقة",
+        ["src.similar-pics"] = "صور مشابهة",
+        ["src.screenshots"] = "لقطات شاشة",
+        ["src.leftovers"] = "بقايا تطبيقات",
+        ["src.system-junk"] = "ذاكرة مؤقتة وسجلات",
+        ["src.known-junk"] = "مخلفات معروفة",
+        ["src.disk-map"] = "خريطة القرص",
+        ["status.items"] = "{0} عنصر، {1}",
+        ["status.result"] = "تم تنظيف {0}، فشل {1}، تحرر {2}",
+        ["status.undo"] = " (يمكن التراجع من مجلد التجهيز)",
+        ["status.cancelled"] = "أُلغي",
+        ["status.scanfailed"] = "فشل الفحص: {0}",
+        ["progress.done"] = "تم",
+        ["progress.failed"] = "فشل",
+        ["confirm.summary"] = "{0} عنصر، {1}",
         ["detail.pick"] = "اضغط على صف لترى ما هو وماذا يحدث إن حذفته.",
         ["detail.what"] = "ما هو",
         ["detail.if"] = "إن حذفته",
         ["treemap.help"] = "أين توجد المساحة القابلة للاسترداد. كلما كبر المربع كبر العنصر. اللون هو درجة الأمان: أخضر مزرق آمن جداً، أزرق آمن، كهرماني حذر، أحمر خطر.",
     };
+
+    public static string F(string key, params object[] args)
+    {
+        var text = T(key);
+        for (var i = 0; i < args.Length; i++)
+        {
+            text = text.Replace("{" + i + "}", args[i]?.ToString() ?? string.Empty);
+        }
+        return text;
+    }
+
+    /// <summary>Band or source id shown in the UI language. Unknown ids come back as they are.</summary>
+    public static string Band(string band) => T("band." + band) is var t && t != "band." + band ? t : band;
+    public static string Source(string id) => T("src." + id) is var t && t != "src." + id ? t : id;
 
     public static string T(string key)
     {
