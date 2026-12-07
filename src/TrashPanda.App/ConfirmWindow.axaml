@@ -8,6 +8,8 @@
     <TextBlock x:Name="SummaryText" TextWrapping="Wrap" />
     <TextBlock x:Name="BandText" Classes="label" TextWrapping="Wrap" />
 
+    <TextBlock x:Name="CloudText" IsVisible="False" TextWrapping="Wrap" Foreground="#B5452A" FontWeight="SemiBold" />
+
     <Border x:Name="CautionBox" Classes="tile" Padding="12" BorderBrush="#B5452A" IsVisible="False">
       <StackPanel Spacing="6">
         <TextBlock x:Name="CautionHeading" FontWeight="SemiBold" Foreground="#B5452A" TextWrapping="Wrap" />

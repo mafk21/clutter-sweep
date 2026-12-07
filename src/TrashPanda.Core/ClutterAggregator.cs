@@ -10,10 +10,17 @@ namespace TrashPanda.Core;
 public sealed class ClutterAggregator
 {
     private readonly IReadOnlyList<IClutterFactory> _factories;
+    private readonly Func<IReadOnlyList<CloudRoot>> _cloudRoots;
 
-    public ClutterAggregator(IEnumerable<IClutterFactory> factories)
+    public ClutterAggregator(IEnumerable<IClutterFactory> factories) : this(factories, CloudFolders.Detect)
+    {
+    }
+
+    /// <summary>Test seam: inject the cloud folders instead of detecting this machine's.</summary>
+    public ClutterAggregator(IEnumerable<IClutterFactory> factories, Func<IReadOnlyList<CloudRoot>> cloudRoots)
     {
         _factories = factories.ToArray();
+        _cloudRoots = cloudRoots;
     }
 
     public static ClutterAggregator WithDefaultFactories() => new(new IClutterFactory[]
@@ -59,8 +66,10 @@ public sealed class ClutterAggregator
             }
         }
 
+        var cloud = _cloudRoots();
         foreach (var item in byPath.Values)
         {
+            item.CloudProvider = CloudFolders.ProviderFor(item.Path, cloud);
             SafeToDeleteScorer.Score(item, options);
             foreach (var extra in item.AlsoFlaggedAs)
             {

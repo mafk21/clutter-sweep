@@ -13,7 +13,8 @@ public static class ConfirmationSummaryBuilder
         long TotalBytes,
         IReadOnlyDictionary<SafetyBand, int> ByBand,
         bool ContainsCautionOrRisky,
-        IReadOnlyList<string> CautionOrRiskyPaths);
+        IReadOnlyList<string> CautionOrRiskyPaths,
+        int CloudItemCount = 0);
 
     public static ConfirmationSummary Build(IReadOnlyList<ClutterItem> selected)
     {
@@ -31,6 +32,7 @@ public static class ConfirmationSummaryBuilder
             selected.Sum(i => i.SizeBytes),
             byBand,
             needsGlance.Length > 0,
-            needsGlance);
+            needsGlance,
+            selected.Count(i => i.CloudProvider is not null));
     }
 }

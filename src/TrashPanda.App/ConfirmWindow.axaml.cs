@@ -31,6 +31,12 @@ public partial class ConfirmWindow : Window
         SummaryText.Text = Localizer.F("confirm.summary", summary.ItemCount, ItemViewModel.FormatBytes(summary.TotalBytes));
         BandText.Text = string.Join("   ", summary.ByBand.OrderBy(p => p.Key).Select(p => $"{Localizer.Band(p.Key.ToString())}: {p.Value}"));
 
+        if (summary.CloudItemCount > 0)
+        {
+            CloudText.Text = Localizer.F("confirm.cloud", summary.CloudItemCount);
+            CloudText.IsVisible = true;
+        }
+
         if (summary.ContainsCautionOrRisky)
         {
             CautionBox.IsVisible = true;
