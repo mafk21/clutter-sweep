@@ -9,4 +9,13 @@
     <Description>Core clutter detection engine: pluggable source factories, master list, safe-to-delete scoring.</Description>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="ClutterSweep.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Six Labors Split License: free for open-source projects like this one. Used for perceptual image hashing. -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
+  </ItemGroup>
+
 </Project>

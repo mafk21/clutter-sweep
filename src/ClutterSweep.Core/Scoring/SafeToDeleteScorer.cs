@@ -59,6 +59,15 @@ public static class SafeToDeleteScorer
             case ClutterCategory.BigFile:
                 Add(+5, "Only large, size alone is not junk");
                 break;
+            case ClutterCategory.DuplicateFile:
+                Add(+30, "Another exact copy of this file exists");
+                break;
+            case ClutterCategory.SimilarPic:
+                Add(+20, "A near-identical picture exists");
+                break;
+            case ClutterCategory.ScreenshotPile:
+                Add(+10, "Screenshot or screen recording");
+                break;
         }
 
         var extension = Path.GetExtension(item.Path);
