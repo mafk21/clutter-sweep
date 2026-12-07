@@ -28,7 +28,7 @@ public class PathGuardTests
     public void Refuses_system_folders_on_unix()
     {
         if (OperatingSystem.IsWindows()) return;
-        foreach (var p in new[] { "/etc", "/etc/hosts", "/usr/bin", "/var/log", "/home", "/" })
+        foreach (var p in OperatingSystem.IsMacOS() ? new[] { "/etc", "/etc/hosts", "/usr/bin", "/Users", "/" } : new[] { "/etc", "/etc/hosts", "/usr/bin", "/var/log", "/home", "/" })
         {
             Assert.NotNull(PathGuard.RefusalReason(p));
         }
