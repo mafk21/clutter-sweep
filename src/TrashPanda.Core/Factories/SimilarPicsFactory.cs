@@ -131,7 +131,7 @@ public sealed class SimilarPicsFactory : IClutterFactory
                 return null;
             }
             var pixels = (long)bitmap.Width * bitmap.Height;
-            using var small = bitmap.Resize(new SKImageInfo(9, 9, SKColorType.Rgba8888), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
+            using var small = bitmap.Resize(new SKImageInfo(9, 9, SKColorType.Rgba8888), SKFilterQuality.Medium);
             if (small is null)
             {
                 return null;

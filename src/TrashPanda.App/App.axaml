@@ -1,0 +1,86 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TrashPanda.App.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <Color x:Key="SystemAccentColor">#0F6B6B</Color>
+    <Color x:Key="SystemAccentColorLight1">#0F6B6B</Color>
+    <Color x:Key="SystemAccentColorDark1">#0B5757</Color>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+
+    <!-- Bento Mist: warm paper, ink text, one teal accent, soft rounded tiles, no gradients or glows. -->
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#F5F3EE" />
+      <Setter Property="Foreground" Value="#1E2B2B" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="Border.tile">
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="BorderBrush" Value="#E3DFD5" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="Foreground" Value="#1E2B2B" />
+      <Setter Property="BorderBrush" Value="#D5D0C4" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="16,9" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#EDEAE0" />
+      <Setter Property="BorderBrush" Value="#C5C0B2" />
+    </Style>
+    <Style Selector="Button:pressed">
+      <Setter Property="RenderTransform" Value="scale(0.97)" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#0F6B6B" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#0B5757" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#9DBDBD" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Foreground" Value="#B5452A" />
+      <Setter Property="BorderBrush" Value="#B5452A" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="#6B7777" />
+      <Setter Property="FontFamily" Value="Cascadia Mono, Menlo, DejaVu Sans Mono, monospace" />
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="DataGrid">
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="GridLinesVisibility" Value="Horizontal" />
+      <Setter Property="HorizontalGridLinesBrush" Value="#EEEAE0" />
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Background" Value="#FAF8F4" />
+      <Setter Property="Foreground" Value="#6B7777" />
+      <Setter Property="FontSize" Value="11" />
+    </Style>
+  </Application.Styles>
+</Application>

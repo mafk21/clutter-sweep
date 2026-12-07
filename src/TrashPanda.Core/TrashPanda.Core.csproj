@@ -15,8 +15,7 @@
 
   <ItemGroup>
     <!-- SkiaSharp (MIT): image decode + resize for perceptual hashing. ImageSharp was dropped: every clean version enforces a paid-license check at build time. -->
-    <PackageReference Include="SkiaSharp" Version="3.119.1" />
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.1" />
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
   </ItemGroup>
 
 </Project>

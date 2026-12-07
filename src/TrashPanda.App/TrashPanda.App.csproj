@@ -2,21 +2,26 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
-    <!-- Lets CI and devs compile the app on any OS; it still only RUNS on Windows. -->
-    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>12</LangVersion>
     <AssemblyName>TrashPanda</AssemblyName>
     <RootNamespace>TrashPanda.App</RootNamespace>
     <ApplicationIcon>Assets\trashpanda.ico</ApplicationIcon>
-    <Description>TrashPanda desktop app: bulk file cleaning with safe-to-delete scores and staging.</Description>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <Description>TrashPanda desktop app (Windows, macOS, Linux): bulk file cleaning with safe-to-delete scores and staging.</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\trashpanda.ico" />
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
 
   <ItemGroup>
