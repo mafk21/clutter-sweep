@@ -4,7 +4,7 @@ using SkiaSharp;
 namespace TrashPanda.Core.Factories;
 
 /// <summary>
-/// Near-duplicate pictures: 9x8 grayscale dHash per image, pairs within the Hamming
+/// Near-duplicate pictures: 9x9 grayscale dHash (horizontal + vertical) per image, pairs within the Hamming
 /// threshold are unioned into groups, and every group keeps its highest-resolution copy
 /// while the rest are flagged. Catches burst shots, re-saves and resized copies that
 /// exact hashing misses.
@@ -14,6 +14,9 @@ public sealed class SimilarPicsFactory : IClutterFactory
     public string Id => "similar-pics";
     public string DisplayName => "Similar pics";
 
+    /// <summary>Gradient direction alone cannot tell a dark plain image from a bright one, so overall brightness must also match.</summary>
+    private const int MaxMeanDifference = 12;
+
     private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
         ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tif", ".tiff",
@@ -21,7 +24,7 @@ public sealed class SimilarPicsFactory : IClutterFactory
 
     public async Task<IReadOnlyList<ClutterItem>> ScanAsync(ScanOptions options, CancellationToken cancellationToken = default)
     {
-        var hashed = new List<(string Path, ulong Hash, long Pixels)>();
+        var hashed = new List<(string Path, ulong Hash, ulong VHash, int Mean, long Pixels)>();
         foreach (var root in options.ScanRoots.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             foreach (var file in FileWalker.EnumerateFilesSafe(root, recursive: true, cancellationToken))
@@ -37,7 +40,7 @@ public sealed class SimilarPicsFactory : IClutterFactory
                 var result = await TryHash(file, cancellationToken).ConfigureAwait(false);
                 if (result is { } r)
                 {
-                    hashed.Add((file, r.Hash, r.Pixels));
+                    hashed.Add((file, r.Hash, r.VHash, r.Mean, r.Pixels));
                 }
             }
         }
@@ -52,7 +55,8 @@ public sealed class SimilarPicsFactory : IClutterFactory
             for (var j = i + 1; j < hashed.Count; j++)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                if (Hamming(hashed[i].Hash, hashed[j].Hash) <= options.SimilarPicMaxHammingDistance)
+                if (Math.Abs(hashed[i].Mean - hashed[j].Mean) <= MaxMeanDifference
+                    && Hamming(hashed[i].Hash, hashed[j].Hash) + Hamming(hashed[i].VHash, hashed[j].VHash) <= options.SimilarPicMaxHammingDistance * 2)
                 {
                     parent[Find(i)] = Find(j);
                 }
@@ -117,7 +121,7 @@ public sealed class SimilarPicsFactory : IClutterFactory
     }
 
     /// <summary>dHash: shrink to 9x8, each bit says "this pixel is brighter than its right neighbor".</summary>
-    internal static async Task<(ulong Hash, long Pixels)?> TryHash(string file, CancellationToken ct)
+    internal static async Task<(ulong Hash, ulong VHash, int Mean, long Pixels)?> TryHash(string file, CancellationToken ct)
     {
         try
         {
@@ -127,7 +131,7 @@ public sealed class SimilarPicsFactory : IClutterFactory
                 return null;
             }
             var pixels = (long)bitmap.Width * bitmap.Height;
-            using var small = bitmap.Resize(new SKImageInfo(9, 8, SKColorType.Rgba8888), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
+            using var small = bitmap.Resize(new SKImageInfo(9, 9, SKColorType.Rgba8888), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
             if (small is null)
             {
                 return null;
@@ -135,19 +139,30 @@ public sealed class SimilarPicsFactory : IClutterFactory
 
             static int Luminance(SKColor c) => (c.Red * 299 + c.Green * 587 + c.Blue * 114) / 1000;
 
+            // Horizontal AND vertical gradients. A horizontal-only hash is blank for any plain vertical
+            // gradient, which made unrelated flat images look identical.
             ulong hash = 0;
+            ulong vhash = 0;
+            var total = 0;
             for (var y = 0; y < 8; y++)
             {
                 for (var x = 0; x < 8; x++)
                 {
                     hash <<= 1;
-                    if (Luminance(small.GetPixel(x, y)) > Luminance(small.GetPixel(x + 1, y)))
+                    vhash <<= 1;
+                    var here = Luminance(small.GetPixel(x, y));
+                    total += here;
+                    if (here > Luminance(small.GetPixel(x + 1, y)))
                     {
                         hash |= 1;
                     }
+                    if (here > Luminance(small.GetPixel(x, y + 1)))
+                    {
+                        vhash |= 1;
+                    }
                 }
             }
-            return (hash, pixels);
+            return (hash, vhash, total / 64, pixels);
         }
         catch (OperationCanceledException)
         {

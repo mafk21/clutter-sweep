@@ -68,6 +68,12 @@ public static class SafeToDeleteScorer
             case ClutterCategory.ScreenshotPile:
                 Add(+10, "Screenshot or screen recording");
                 break;
+            case ClutterCategory.CacheOrLog:
+                Add(+30, "App cache, log or system thumbnail file, apps rebuild it on their own");
+                break;
+            case ClutterCategory.TrashContents:
+                Add(+35, "Already in the Trash, you deleted it once");
+                break;
             case ClutterCategory.UninstallLeftover:
                 Add(+20, "Folder left behind by an uninstalled app");
                 break;
@@ -88,7 +94,9 @@ public static class SafeToDeleteScorer
         }
 
         var ageThreshold = options?.OldFileAgeDays ?? 365;
-        var reference = item.LastAccessed ?? item.LastModified;
+        // Modified time only. Last-access time is unreliable: Linux (relatime) and macOS update it on any read,
+        // including our own scan, and Windows often has it switched off, so it would call old files "recently used".
+        var reference = item.LastModified;
         if (reference is { } lastUsed)
         {
             var ageDays = (DateTimeOffset.UtcNow - lastUsed).TotalDays;
