@@ -1,7 +1,7 @@
 <Window x:Class="TrashPanda.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="TrashPanda" Width="1100" Height="700"
+        Title="TrashPanda" Icon="Assets/trashpanda.ico" Width="1100" Height="700"
         Background="#F5F3EE" FontFamily="Segoe UI" FontSize="13">
     <DockPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10">

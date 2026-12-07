@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/trashpanda-512.png" alt="TrashPanda logo: a raccoon peeking over a bin" width="160"></p>
+
 # TrashPanda
 
 **BCU, but for files.** A free, open-source bulk cleaner for files, folders and pics, built in the spirit of [Bulk Crap Uninstaller](https://www.bcuninstaller.com/): one master list, honest scores, select a pile, one button, done safely.
