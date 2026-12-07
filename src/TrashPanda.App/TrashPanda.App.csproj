@@ -11,8 +11,13 @@
     <LangVersion>12</LangVersion>
     <AssemblyName>TrashPanda</AssemblyName>
     <RootNamespace>TrashPanda.App</RootNamespace>
+    <ApplicationIcon>Assets\trashpanda.ico</ApplicationIcon>
     <Description>TrashPanda desktop app: bulk file cleaning with safe-to-delete scores and staging.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\trashpanda.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\TrashPanda.Core\TrashPanda.Core.csproj" />

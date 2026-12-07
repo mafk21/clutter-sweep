@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#F4EFE6"/>
+  <!-- ears -->
+  <path d="M104 214 L120 96 Q124 84 136 90 L214 138 Z" fill="#1E2B2B"/>
+  <path d="M408 214 L392 96 Q388 84 376 90 L298 138 Z" fill="#1E2B2B"/>
+  <path d="M132 188 L140 122 L186 150 Z" fill="#8E9AA0"/>
+  <path d="M380 188 L372 122 L326 150 Z" fill="#8E9AA0"/>
+  <!-- head -->
+  <path d="M256 120 C372 120 424 196 424 270 C424 330 380 372 256 372 C132 372 88 330 88 270 C88 196 140 120 256 120 Z" fill="#8E9AA0"/>
+  <!-- forehead stripe -->
+  <path d="M240 124 L272 124 L264 196 L248 196 Z" fill="#1E2B2B"/>
+  <!-- mask -->
+  <path d="M106 236 C150 206 214 214 244 252 C228 296 168 306 128 288 C108 276 100 256 106 236 Z" fill="#1E2B2B"/>
+  <path d="M406 236 C362 206 298 214 268 252 C284 296 344 306 384 288 C404 276 412 256 406 236 Z" fill="#1E2B2B"/>
+  <!-- muzzle -->
+  <path d="M256 258 C312 258 340 296 336 330 C332 362 296 372 256 372 C216 372 180 362 176 330 C172 296 200 258 256 258 Z" fill="#F4EFE6"/>
+  <!-- eyes -->
+  <circle cx="176" cy="254" r="17" fill="#F4EFE6"/><circle cx="336" cy="254" r="17" fill="#F4EFE6"/>
+  <circle cx="180" cy="256" r="9" fill="#1E2B2B"/><circle cx="332" cy="256" r="9" fill="#1E2B2B"/>
+  <!-- nose -->
+  <path d="M232 292 Q256 280 280 292 Q276 316 256 322 Q236 316 232 292 Z" fill="#1E2B2B"/>
+  <!-- bin -->
+  <rect x="70" y="352" width="372" height="22" rx="11" fill="#0F6B6B"/>
+  <path d="M96 374 H416 L394 452 Q390 466 376 466 H136 Q122 466 118 452 Z" fill="#0F6B6B"/>
+  <path d="M176 396 V440 M232 396 V440 M288 396 V440 M344 396 V440" stroke="#F4EFE6" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+  <!-- paws on rim -->
+  <ellipse cx="190" cy="352" rx="30" ry="18" fill="#8E9AA0"/><ellipse cx="322" cy="352" rx="30" ry="18" fill="#8E9AA0"/>
+  <path d="M176 348 v10 M190 346 v12 M204 348 v10 M308 348 v10 M322 346 v12 M336 348 v10" stroke="#1E2B2B" stroke-width="5" stroke-linecap="round"/>
+</svg>
