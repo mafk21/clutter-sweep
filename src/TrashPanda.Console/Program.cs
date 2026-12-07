@@ -90,6 +90,8 @@ public static class Program
         {
             System.Console.WriteLine($"{group.Key,-10} {group.Count(),6} {FormatBytes(group.Sum(i => i.SizeBytes)),12}");
         }
+        var reclaim = TrashPanda.Core.Batch.ReclaimableSummary.Compute(items);
+        System.Console.WriteLine($"{"RECLAIMABLE",-10} {reclaim.SafeCount,6} {FormatBytes(reclaim.SafeBytes),12}  (Very Safe + Safe)");
         System.Console.WriteLine($"{"TOTAL",-10} {items.Count,6} {FormatBytes(items.Sum(i => i.SizeBytes)),12}");
         System.Console.WriteLine();
 
