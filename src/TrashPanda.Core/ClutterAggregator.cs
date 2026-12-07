@@ -28,6 +28,7 @@ public sealed class ClutterAggregator
         new Factories.ScreenshotsFactory(),
         new Factories.LeftoversFactory(),
         new Factories.SystemJunkFactory(),
+        new KnownJunk.KnownJunkFactory(),
     });
 
     public async Task<IReadOnlyList<ClutterItem>> ScanAsync(ScanOptions? options = null, CancellationToken cancellationToken = default)
@@ -42,6 +43,11 @@ public sealed class ClutterAggregator
         {
             if (byPath.TryGetValue(item.Path, out var existing))
             {
+                if (item.KnownJunkId is not null && existing.KnownJunkId is null)
+                {
+                    existing.KnownJunkId = item.KnownJunkId;
+                    existing.ProjectLastActive = item.ProjectLastActive;
+                }
                 if (!existing.AlsoFlaggedAs.Contains(item.Category) && item.Category != existing.Category)
                 {
                     existing.AlsoFlaggedAs.Add(item.Category);

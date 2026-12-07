@@ -29,6 +29,7 @@ public partial class MainWindow : Window
         SourceFilter.SelectionChanged += (_, _) => RefreshView();
         BandFilter.SelectionChanged += (_, _) => RefreshView();
         LanguagePicker.SelectionChanged += LanguageChanged;
+        MasterList.SelectionChanged += (_, _) => ShowDetail();
         FillFilters(Array.Empty<string>());
         ApplyLanguage();
     }
@@ -145,6 +146,21 @@ public partial class MainWindow : Window
         _statusKey = string.Empty;
     }
 
+    private void ShowDetail()
+    {
+        if (MasterList.SelectedItem is not ItemViewModel vm)
+        {
+            DetailTitle.Text = string.Empty;
+            DetailWhat.Text = Localizer.T("detail.pick");
+            DetailIf.Text = string.Empty;
+            return;
+        }
+        var e = vm.Explain(Localizer.CurrentLanguage);
+        DetailTitle.Text = e.Title;
+        DetailWhat.Text = Localizer.T("detail.what") + ": " + e.What;
+        DetailIf.Text = Localizer.T("detail.if") + ": " + e.IfDeleted;
+    }
+
     private void SetStatus(string key)
     {
         _statusKey = key;
@@ -182,6 +198,7 @@ public partial class MainWindow : Window
         {
             StatusText.Text = Localizer.T(_statusKey);
         }
+        ShowDetail();
         var src = SourceFilter.SelectedIndex;
         var band = BandFilter.SelectedIndex;
         FillFilters(_all.Select(i => i.Source).Distinct().OrderBy(s => s));

@@ -14,6 +14,8 @@ public enum ClutterCategory
     UninstallLeftover,
     CacheOrLog,
     TrashContents,
+    /// <summary>Rebuildable project folders: node_modules, build output, package caches.</summary>
+    DevArtifact,
 }
 
 /// <summary>Safety band derived from the safe-to-delete score. Mirrors BCU's leftover confidence idea.</summary>
@@ -40,6 +42,12 @@ public sealed record ClutterItem
     public long SizeBytes { get; init; }
     public DateTimeOffset? LastModified { get; init; }
     public DateTimeOffset? LastAccessed { get; init; }
+
+    /// <summary>Id of the known-junk catalog entry this path matches, or null for unrecognised items.</summary>
+    public string? KnownJunkId { get; set; }
+
+    /// <summary>For project artifacts: when the owning project folder last changed. A recent date keeps the row out of pre-selection.</summary>
+    public DateTimeOffset? ProjectLastActive { get; set; }
 
     /// <summary>Other categories other factories flagged the same path with.</summary>
     public List<ClutterCategory> AlsoFlaggedAs { get; } = new();

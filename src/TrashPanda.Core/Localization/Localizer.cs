@@ -65,6 +65,9 @@ public static class Localizer
         ["col.staged"] = "Staged",
         ["col.original"] = "Original location",
         ["col.copy"] = "Staged copy",
+        ["detail.pick"] = "Click a row to see what it is and what happens if you delete it.",
+        ["detail.what"] = "What it is",
+        ["detail.if"] = "If you delete it",
         ["treemap.help"] = "Where the reclaimable space sits. Bigger block, bigger item. Color is the safety score: teal Very Safe, blue Safe, amber Caution, red Risky.",
     };
 
@@ -112,6 +115,9 @@ public static class Localizer
         ["col.staged"] = "وقت النقل",
         ["col.original"] = "المكان الأصلي",
         ["col.copy"] = "النسخة المجهزة",
+        ["detail.pick"] = "اضغط على صف لترى ما هو وماذا يحدث إن حذفته.",
+        ["detail.what"] = "ما هو",
+        ["detail.if"] = "إن حذفته",
         ["treemap.help"] = "أين توجد المساحة القابلة للاسترداد. كلما كبر المربع كبر العنصر. اللون هو درجة الأمان: أخضر مزرق آمن جداً، أزرق آمن، كهرماني حذر، أحمر خطر.",
     };
 
