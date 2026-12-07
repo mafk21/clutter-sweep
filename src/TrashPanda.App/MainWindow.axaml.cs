@@ -24,6 +24,7 @@ public partial class MainWindow : Window
         MasterList.ItemsSource = _shown;
         ScanButton.Click += ScanButton_Click;
         CleanButton.Click += CleanButton_Click;
+        SafeCleanButton.Click += SafeCleanButton_Click;
         StagingButton.Click += async (_, _) => await new StagingWindow(_stagingRoot).ShowDialog(this);
         TreemapButton.Click += async (_, _) => await new TreemapWindow(_all.Select(i => i.Item).ToList()).ShowDialog(this);
         SourceFilter.SelectionChanged += (_, _) => RefreshView();
@@ -32,6 +33,7 @@ public partial class MainWindow : Window
         MasterList.SelectionChanged += (_, _) => ShowDetail();
         FillFilters(Array.Empty<string>());
         ApplyLanguage();
+        UpdateHero();
     }
 
     private void FillFilters(IEnumerable<string> sources)
@@ -81,6 +83,7 @@ public partial class MainWindow : Window
             _statusKey = string.Empty;
             TreemapButton.IsEnabled = items.Count > 0;
             RefreshView();
+            UpdateHero();
         }
         catch (Exception ex)
         {
@@ -107,6 +110,44 @@ public partial class MainWindow : Window
             _shown.Add(vm);
         }
         UpdateSelectionText();
+    }
+
+    private void UpdateHero()
+    {
+        if (!_scanned)
+        {
+            HeroNumber.Text = string.Empty;
+            HeroLabel.Text = string.Empty;
+            HeroSub.Text = Localizer.T("hero.empty");
+            SafeCleanButton.IsEnabled = false;
+            SafeCleanButton.Content = Localizer.T("hero.button");
+            return;
+        }
+        var summary = ReclaimableSummary.Compute(_all.Select(i => i.Item));
+        SafeCleanButton.Content = Localizer.T("hero.button");
+        SafeCleanButton.IsEnabled = summary.SafeCount > 0;
+        if (summary.SafeCount == 0)
+        {
+            HeroNumber.Text = string.Empty;
+            HeroLabel.Text = string.Empty;
+            HeroSub.Text = Localizer.T("hero.none");
+            return;
+        }
+        HeroNumber.Text = ItemViewModel.FormatBytes(summary.SafeBytes);
+        HeroLabel.Text = Localizer.T("hero.label");
+        HeroSub.Text = Localizer.T("hero.sub").Replace("{0}", summary.SafeCount.ToString());
+    }
+
+    /// <summary>Ticks exactly the Very Safe and Safe rows, clears everything else, then runs the normal confirm flow.</summary>
+    private async void SafeCleanButton_Click(object? sender, RoutedEventArgs e)
+    {
+        foreach (var vm in _all)
+        {
+            vm.IsSelected = vm.Item.Band is TrashPanda.Core.Models.SafetyBand.VerySafe or TrashPanda.Core.Models.SafetyBand.Safe;
+        }
+        UpdateSelectionText();
+        CleanButton_Click(sender, e);
+        await Task.CompletedTask;
     }
 
     private void UpdateSelectionText()
@@ -140,6 +181,7 @@ public partial class MainWindow : Window
             StringComparer.OrdinalIgnoreCase);
         _all.RemoveAll(v => done.Contains(v.Path));
         RefreshView();
+        UpdateHero();
         StatusText.Text = progress.Report is { } report
             ? ItemViewModel.Ltr($"{report.SucceededCount} cleaned, {report.FailedCount} failed, {ItemViewModel.FormatBytes(report.FreedBytes)} freed{(report.Mode == CleanMode.Staging ? " (undo in Staging)" : string.Empty)}")
             : "Cancelled";
@@ -188,6 +230,7 @@ public partial class MainWindow : Window
         TreemapButton.Content = Localizer.T("treemap");
         SourceLabel.Text = Localizer.T("source");
         SafetyLabel.Text = Localizer.T("safety");
+        UpdateHero();
         MasterList.Columns[1].Header = Localizer.T("col.score");
         MasterList.Columns[2].Header = Localizer.T("col.safety");
         MasterList.Columns[3].Header = Localizer.T("col.size");

@@ -3,7 +3,7 @@
         x:Class="TrashPanda.App.MainWindow"
         Title="TrashPanda" Width="1180" Height="720" MinWidth="720" MinHeight="480"
         WindowStartupLocation="CenterScreen">
-  <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="22">
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="22">
     <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
       <Image x:Name="Logo" Width="44" Height="44" Margin="0,0,14,0" />
       <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -34,7 +34,20 @@
       </WrapPanel>
     </Border>
 
-    <Border Grid.Row="2" Classes="tile">
+    <Border Grid.Row="2" Classes="tile" Padding="22,16" Margin="0,0,0,14">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock x:Name="HeroNumber" FontFamily="Georgia, Times New Roman, serif" FontSize="44" Foreground="#0F6B6B" Text="" />
+            <TextBlock x:Name="HeroLabel" FontSize="16" VerticalAlignment="Bottom" Margin="0,0,0,8" Text="" />
+          </StackPanel>
+          <TextBlock x:Name="HeroSub" Classes="label" TextWrapping="Wrap" Margin="0,2,0,0" />
+        </StackPanel>
+        <Button x:Name="SafeCleanButton" Grid.Column="1" Classes="primary" Padding="22,14" VerticalAlignment="Center" Margin="16,0,0,0" IsEnabled="False" />
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="3" Classes="tile">
       <DataGrid x:Name="MasterList" AutoGenerateColumns="False" CanUserSortColumns="True" CanUserResizeColumns="True"
                 SelectionMode="Extended" IsReadOnly="False">
         <DataGrid.Columns>
@@ -59,7 +72,7 @@
       </DataGrid>
     </Border>
 
-    <Border Grid.Row="3" Classes="tile" Padding="16,12" Margin="0,12,0,0" MinHeight="84">
+    <Border Grid.Row="4" Classes="tile" Padding="16,12" Margin="0,12,0,0" MinHeight="84">
       <StackPanel Spacing="4">
         <TextBlock x:Name="DetailTitle" FontWeight="SemiBold" FontSize="14" Text="" />
         <TextBlock x:Name="DetailWhat" TextWrapping="Wrap" />
@@ -67,7 +80,7 @@
       </StackPanel>
     </Border>
 
-    <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="2,12,2,0">
+    <Grid Grid.Row="5" ColumnDefinitions="*,Auto" Margin="2,12,2,0">
       <TextBlock x:Name="StatusText" Classes="label" Text="Press Scan to build the master list." />
       <TextBlock x:Name="SelectionText" Grid.Column="1" Classes="label" />
     </Grid>
