@@ -49,7 +49,11 @@
           </DataGridTemplateColumn>
           <DataGridTextColumn Header="Size" Binding="{Binding Size}" IsReadOnly="True" Width="115" />
           <DataGridTextColumn Header="Source" Binding="{Binding Source}" IsReadOnly="True" Width="120" />
-          <DataGridTextColumn Header="Path" Binding="{Binding Path}" IsReadOnly="True" Width="*" />
+          <DataGridTemplateColumn Header="Path" Width="*" IsReadOnly="True">
+            <DataTemplate>
+              <TextBlock Text="{Binding Path}" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0" />
+            </DataTemplate>
+          </DataGridTemplateColumn>
           <DataGridTextColumn Header="Why this score" Binding="{Binding Reasons}" IsReadOnly="True" Width="2*" />
         </DataGrid.Columns>
       </DataGrid>

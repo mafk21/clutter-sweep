@@ -76,7 +76,7 @@ public partial class MainWindow : Window
             }
             FillFilters(items.Select(i => i.SourceId).Distinct().OrderBy(s => s));
             _scanned = true;
-            StatusText.Text = $"{items.Count} items, {ItemViewModel.FormatBytes(items.Sum(i => i.SizeBytes))}";
+            StatusText.Text = ItemViewModel.Ltr($"{items.Count} items, {ItemViewModel.FormatBytes(items.Sum(i => i.SizeBytes))}");
             _statusKey = string.Empty;
             TreemapButton.IsEnabled = items.Count > 0;
             RefreshView();
@@ -111,7 +111,7 @@ public partial class MainWindow : Window
     private void UpdateSelectionText()
     {
         var selected = _all.Where(i => i.IsSelected).ToList();
-        SelectionText.Text = $"{selected.Count} / {_all.Count}   {ItemViewModel.FormatBytes(selected.Sum(i => i.SizeBytes))}";
+        SelectionText.Text = ItemViewModel.Ltr($"{selected.Count} / {_all.Count}   {ItemViewModel.FormatBytes(selected.Sum(i => i.SizeBytes))}");
         CleanButton.IsEnabled = selected.Count > 0;
     }
 
@@ -140,7 +140,7 @@ public partial class MainWindow : Window
         _all.RemoveAll(v => done.Contains(v.Path));
         RefreshView();
         StatusText.Text = progress.Report is { } report
-            ? $"{report.SucceededCount} cleaned, {report.FailedCount} failed, {ItemViewModel.FormatBytes(report.FreedBytes)} freed{(report.Mode == CleanMode.Staging ? " (undo in Staging)" : string.Empty)}"
+            ? ItemViewModel.Ltr($"{report.SucceededCount} cleaned, {report.FailedCount} failed, {ItemViewModel.FormatBytes(report.FreedBytes)} freed{(report.Mode == CleanMode.Staging ? " (undo in Staging)" : string.Empty)}")
             : "Cancelled";
         _statusKey = string.Empty;
     }

@@ -10,7 +10,7 @@ public partial class StagingWindow : Window
 
     public sealed record Row(StagingManager.ManifestEntry Entry)
     {
-        public string When => Entry.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+        public string When => ItemViewModel.Ltr(Entry.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm"));
         public string OriginalPath => Entry.OriginalPath;
         public string StagedPath => Entry.StagedPath;
     }
