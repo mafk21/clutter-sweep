@@ -74,6 +74,9 @@ public static class SafeToDeleteScorer
             case ClutterCategory.TrashContents:
                 Add(+35, "Already in the Trash, you deleted it once");
                 break;
+            case ClutterCategory.DevArtifact:
+                Add(+15, "Rebuildable project folder");
+                break;
             case ClutterCategory.UninstallLeftover:
                 Add(+20, "Folder left behind by an uninstalled app");
                 break;
@@ -108,6 +111,19 @@ public static class SafeToDeleteScorer
             {
                 Add(+10, "Untouched for a very long time");
             }
+        }
+
+        var known = KnownJunk.KnownJunkCatalog.Find(item.KnownJunkId);
+        if (known is not null)
+        {
+            Add(known.ScoreBonus, "Recognised: " + known.TitleEn + ", rebuilt or re-downloaded by the tool itself");
+        }
+        score = Math.Clamp(score, 0, 100);
+        if (known is not null && item.ProjectLastActive is { } active && (DateTimeOffset.UtcNow - active).TotalDays < 14)
+        {
+            // An active project's folders are never pre-selected, whatever else says.
+            reasons.Add("Project changed in the last 14 days, close it out first");
+            score = Math.Min(score, CautionThreshold + 15);
         }
 
         item.Score = Math.Clamp(score, 0, 100);

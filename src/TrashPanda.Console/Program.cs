@@ -69,6 +69,9 @@ public static class Program
                 Band = i.Band.ToString(),
                 i.RecommendedForSelection,
                 i.Reasons,
+                Known = i.KnownJunkId,
+                What = TrashPanda.Core.KnownJunk.ItemExplainer.For(i, "en").What,
+                IfDeleted = TrashPanda.Core.KnownJunk.ItemExplainer.For(i, "en").IfDeleted,
             });
             System.Console.WriteLine(JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true }));
             return 0;
@@ -96,6 +99,11 @@ public static class Program
             if (item.Reasons.Count > 0)
             {
                 System.Console.WriteLine($"        why: {string.Join("; ", item.Reasons)}");
+            }
+            var explain = TrashPanda.Core.KnownJunk.ItemExplainer.For(item, "en");
+            if (explain.IfDeleted.Length > 0)
+            {
+                System.Console.WriteLine($"        if deleted: {explain.IfDeleted}");
             }
         }
         if (items.Count > 50)

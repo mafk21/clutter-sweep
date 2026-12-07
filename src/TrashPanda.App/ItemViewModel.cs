@@ -32,6 +32,7 @@ public sealed class ItemViewModel : INotifyPropertyChanged
     public long SizeBytes => Item.SizeBytes;
     public string Size => FormatBytes(Item.SizeBytes);
     public string Path => Item.Path;
+    public TrashPanda.Core.KnownJunk.Explanation Explain(string lang) => TrashPanda.Core.KnownJunk.ItemExplainer.For(Item, lang);
     public string Reasons => string.Join("; ", Item.Reasons);
 
     /// <summary>
