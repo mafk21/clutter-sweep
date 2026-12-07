@@ -53,6 +53,15 @@ public static class PathGuard
             {
                 return "System folder";
             }
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (!string.IsNullOrEmpty(home) && trimmed.Equals(home.TrimEnd(Path.DirectorySeparatorChar), StringComparison.Ordinal))
+            {
+                return "Refusing to touch the profile root itself";
+            }
+            if (trimmed.Equals("/home", StringComparison.Ordinal) || trimmed.Equals("/Users", StringComparison.Ordinal))
+            {
+                return "Refusing to touch the folder that holds user profiles";
+            }
         }
 
         if (stagingRoot is not null)
