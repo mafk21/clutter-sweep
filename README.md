@@ -16,15 +16,17 @@ BCU proved the formula for apps: detect from every source, show one master list 
 
 ## Status
 
-Phase 1: core engine. Detection factories (downloads, desktop, big files, old files, empty folders), the master-list aggregator, and the safe-to-delete scorer, plus a CLI harness. The desktop app (WPF) lands with phase 2 (batch flow, confirmation popup, staging + undo).
+All five planned phases are built: the core engine (detection factories for downloads, desktop, huge files, ancient files, empty folders, duplicates, similar pics, screenshots, uninstall leftovers), the master-list aggregator with safe-to-delete scoring, the batch flow with the every-time confirmation popup, the staging folder with undo, the WPF desktop app with filters, treemap view and English/Arabic UI, and the CLI.
 
 ## Roadmap
 
-1. **Core engine** - factories, master list, scoring (this branch of work)
-2. **Batch + popup + staging/undo** - the WPF app shell, per-batch confirmation, staging folder with undo log
-3. **Duplicates + similar pics** - hash-based exact dupes, near-duplicate images
-4. **Leftover hunter** - folders from long-uninstalled apps
-5. **Treemap, CLI polish, translations** - drive treemap view, Arabic + English, contributor translation files
+1. **Core engine** - factories, master list, scoring (done)
+2. **Batch + popup + staging/undo** - the WPF app shell, per-batch confirmation, staging folder with undo log (done)
+3. **Duplicates + similar pics** - hash-based exact dupes, near-duplicate images (done)
+4. **Leftover hunter** - folders from long-uninstalled apps (done)
+5. **Treemap, CLI, translations** - drive treemap view, Arabic + English (done)
+
+Next up, not yet scheduled: run the app on a real Windows desktop for a visual pass, pick the final name and logo, first GitHub release.
 
 ## Build
 
@@ -36,7 +38,13 @@ dotnet test
 dotnet run --project src/ClutterSweep.Console -- scan
 ```
 
-CLI: `cluttersweep scan [--json] [--root PATH]... [--min-score N] [--big-file-mb N] [--old-days N]`
+CLI: `cluttersweep scan [--json] [--root PATH]... [--min-score N] [--big-file-mb N] [--old-days N] [--source ID] [--band verysafe|safe|caution|risky]`
+
+## Tech notes
+
+- .NET 8, C# 12. Desktop app is WPF; engine and CLI are cross-platform.
+- Image decode for similar-pic hashing uses [SkiaSharp](https://github.com/mono/SkiaSharp) (MIT).
+- The UI is English + Arabic out of the box; adding a language is one dictionary in `src/ClutterSweep.Core/Localization/Localizer.cs`.
 
 ## License
 

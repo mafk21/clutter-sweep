@@ -23,6 +23,8 @@ public static class Program
         var minScore = CollectInt(args, "--min-score", 0);
         var bigFileMb = CollectInt(args, "--big-file-mb", 500);
         var oldDays = CollectInt(args, "--old-days", 365);
+        var sourceFilter = CollectValues(args, "--source").FirstOrDefault();
+        var bandFilter = CollectValues(args, "--band").FirstOrDefault();
 
         var options = new ScanOptions
         {
@@ -36,6 +38,14 @@ public static class Program
         if (minScore > 0)
         {
             items = items.Where(i => i.Score >= minScore).ToArray();
+        }
+        if (sourceFilter is not null)
+        {
+            items = items.Where(i => i.SourceId.Contains(sourceFilter, StringComparison.OrdinalIgnoreCase)).ToArray();
+        }
+        if (bandFilter is not null && Enum.TryParse<SafetyBand>(bandFilter, ignoreCase: true, out var band))
+        {
+            items = items.Where(i => i.Band == band).ToArray();
         }
 
         if (json)
@@ -86,7 +96,7 @@ public static class Program
 
     private static void PrintHelp()
     {
-        System.Console.WriteLine("cluttersweep scan [--json] [--root PATH]... [--min-score N] [--big-file-mb N] [--old-days N]");
+        System.Console.WriteLine("cluttersweep scan [--json] [--root PATH]... [--min-score N] [--big-file-mb N] [--old-days N] [--source ID] [--band verysafe|safe|caution|risky]");
         System.Console.WriteLine("Scans downloads, desktop, big files, old files and empty folders,");
         System.Console.WriteLine("scores each item 0-100 for safe-to-delete, prints the master list.");
     }

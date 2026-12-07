@@ -8,11 +8,17 @@
             <Button x:Name="ScanButton" Style="{StaticResource PrimaryButton}" Click="ScanButton_Click">Scan</Button>
             <Button x:Name="CleanButton" Click="CleanButton_Click" IsEnabled="False">Clean selected</Button>
             <Button x:Name="StagingButton" Click="StagingButton_Click">Staging folder</Button>
+            <Button x:Name="TreemapButton" Click="TreemapButton_Click" IsEnabled="False">Treemap</Button>
             <Separator Margin="10,0"/>
             <TextBlock VerticalAlignment="Center" Text="Source:"/>
             <ComboBox x:Name="SourceFilter" Width="150" Margin="4,0" SelectionChanged="FilterChanged"/>
             <TextBlock VerticalAlignment="Center" Text="Safety:"/>
             <ComboBox x:Name="BandFilter" Width="120" Margin="4,0" SelectionChanged="FilterChanged"/>
+            <TextBlock VerticalAlignment="Center" Text="Language:"/>
+            <ComboBox x:Name="LanguagePicker" Width="100" Margin="4,0" SelectionChanged="LanguageChanged">
+                <ComboBoxItem Content="English" Tag="en" IsSelected="True"/>
+                <ComboBoxItem Content="العربية" Tag="ar"/>
+            </ComboBox>
         </StackPanel>
 
         <StatusBar DockPanel.Dock="Bottom" Background="#F5F3EE">
