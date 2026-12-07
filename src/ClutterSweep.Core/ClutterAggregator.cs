@@ -23,6 +23,9 @@ public sealed class ClutterAggregator
         new Factories.BigFilesFactory(),
         new Factories.OldFilesFactory(),
         new Factories.EmptyFoldersFactory(),
+        new Factories.DuplicatesFactory(),
+        new Factories.SimilarPicsFactory(),
+        new Factories.ScreenshotsFactory(),
     });
 
     public async Task<IReadOnlyList<ClutterItem>> ScanAsync(ScanOptions? options = null, CancellationToken cancellationToken = default)
