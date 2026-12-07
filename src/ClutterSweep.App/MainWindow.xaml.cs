@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Windows.Data;
 using ClutterSweep.Core;
 using ClutterSweep.Core.Batch;
+using ClutterSweep.Core.Localization;
 
 namespace ClutterSweep.App;
 
@@ -62,6 +63,7 @@ public partial class MainWindow : System.Windows.Window
             SourceFilter.SelectedIndex = 0;
 
             StatusText.Text = $"{items.Count} items, {ItemViewModel.FormatBytes(items.Sum(i => i.SizeBytes))} potentially reclaimable.";
+            TreemapButton.IsEnabled = items.Count > 0;
             UpdateSelectionText();
         }
         catch (Exception ex)
@@ -148,5 +150,32 @@ public partial class MainWindow : System.Windows.Window
     private void StagingButton_Click(object sender, System.Windows.RoutedEventArgs e)
     {
         new StagingWindow(_stagingRoot) { Owner = this }.ShowDialog();
+    }
+
+    private void TreemapButton_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        new TreemapWindow(_items.Select(i => i.Item).ToList()) { Owner = this }.ShowDialog();
+    }
+
+    private void LanguageChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (LanguagePicker.SelectedItem is System.Windows.Controls.ComboBoxItem { Tag: string language })
+        {
+            Localizer.SetLanguage(language);
+            ApplyLanguage();
+        }
+    }
+
+    private void ApplyLanguage()
+    {
+        Title = Localizer.T("app.title");
+        ScanButton.Content = Localizer.T("scan");
+        CleanButton.Content = Localizer.T("clean");
+        StagingButton.Content = Localizer.T("staging");
+        TreemapButton.Content = Localizer.T("treemap");
+        if (StatusText.Text.StartsWith("Press Scan") || StatusText.Text.StartsWith("اضغط"))
+        {
+            StatusText.Text = Localizer.T("press.scan");
+        }
     }
 }
